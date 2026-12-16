@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive,noimageindex"><meta name="referrer" content="no-referrer"><meta name="description" content="轻触房名，走进四室两厅两卫的清水房。"><meta property="og:title" content="115 户型 · 清水房 3D 漫游"><meta property="og:image" content="https://liyuan462.github.io/home-115/front.jpg"><title>115 户型 · 清水房 3D 漫游</title><link rel="preload" as="script" href="model.js"><link rel="canonical" href="https://liyuan462.github.io/home-115/">
+<style>
+:root{--ink:#203634;--accent:#196456;--mist:#e0eee8;--glass:rgba(255,255,253,.94);--line:#cdd3cf;--shadow:0 3px 8px #263d3510,0 10px 32px #263b3510}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;margin:0;overflow:hidden;color:var(--ink);background:radial-gradient(ellipse at 49% 36%,#faf9f5,#edede8 78%,#e6e8e3);font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;user-select:none}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--accent)}
+button,select{border:none;background:none;display:inline-flex;align-items:center;justify-content:center;font-weight:550;gap:7px;border-radius:10px;padding:0 14px;height:38px;white-space:nowrap;transition:.18s}
+button:hover,select:hover{background:#edf2ef}button:active{transform:scale(.97)}
+button.on{color:var(--accent);background:var(--mist)}
+svg.ico{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+#view,#overlay,#names{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#view{pointer-events:auto;touch-action:none;outline:none;cursor:grab}#view:active{cursor:grabbing}
+header,.panel,.controls,.flex,.brand,#hint{display:flex;align-items:center}
+header{position:fixed;top:22px;left:30px;right:30px;justify-content:space-between;pointer-events:none}
+header>*{pointer-events:auto}.panel{border-radius:15px;background:var(--glass);box-shadow:var(--shadow);padding:5px;gap:3px;border:1px solid #ffffffcc}
+.brand{gap:12px;padding-right:12px}.logo{display:grid;place-items:center;background:var(--accent);color:white;width:43px;height:43px;border-radius:13px}.logo svg.ico{width:27px;height:27px;stroke-width:1.45}
+h1{font-weight:650;letter-spacing:.7px;font-size:19px;margin:0;line-height:1.3}.meta{font-size:12px;letter-spacing:1px;color:#5e6c67;margin-top:3px}
+nav{position:absolute;left:50%;transform:translateX(-50%)}nav button{padding:0 19px}nav button.on{background:var(--ink);color:#fff}
+.square{width:38px;padding:0}.sep{width:1px;height:21px;background:var(--line);margin:0 4px}
+.controls{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);flex-direction:column;gap:12px;max-width:98vw}
+#hint{font-size:12px;color:#65736f;gap:9px;white-space:nowrap;letter-spacing:.35px;text-shadow:0 1px 4px white}
+#layers label{display:flex;align-items:center;padding:0 8px;gap:10px;white-space:nowrap;font-size:13px}input[type=range]{width:106px;margin:0}output{font-variant-numeric:tabular-nums;min-width:43px}
+.pin{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);background:#fffffff2;box-shadow:0 1px 3px #0b1f2421,0 4px 10px #243b3621;white-space:nowrap;border:1px solid #ffffffad;height:auto;min-height:27px;padding:4px 10px;border-radius:8px;font-size:13px;gap:0;line-height:1.35;flex-direction:column;transition:background .15s,color .15s}
+.pin:hover{transform:translate(-50%,-50%);color:white;background:var(--accent);border-color:transparent}.pin small{color:#59716c;font-size:11px;font-weight:450;display:block;font-variant-numeric:tabular-nums}.pin:hover small{color:white}
+#walkUI{position:fixed;inset:0;pointer-events:none}#walkUI>*{pointer-events:auto}
+.walk .brand,.walk #hint{background:var(--glass);border-radius:14px;padding:5px 12px;box-shadow:var(--shadow);text-shadow:none}.walk .brand{padding-left:5px}
+#minimap{position:absolute;bottom:24px;right:26px;display:block;padding:12px}#map{width:198px;display:block;cursor:pointer;touch-action:none}
+#compass{position:absolute;bottom:26px;left:26px;width:136px;display:grid;grid-template-columns:repeat(3,44px);gap:2px;touch-action:none}
+#compass button{background:var(--glass);height:43px;box-shadow:var(--shadow);touch-action:none}#compass button:active{background:var(--mist)}
+#status{position:fixed;top:88px;left:50%;transform:translateX(-50%);padding:8px 14px;background:#203634ec;color:white;border-radius:12px;pointer-events:none;white-space:nowrap;font-size:13px}
+dialog{max-height:85vh;max-width:min(92vw,500px);padding:24px 27px;border:0;border-radius:20px;color:inherit;box-shadow:var(--shadow);background:#fcfcf9;user-select:text}
+dialog::backdrop{background:#19262166;backdrop-filter:blur(5px)}h2{font-size:20px;margin:0}h3{font-size:14px;margin:17px 0 5px;color:var(--accent)}p{margin:0 0 10px;font-size:13px;color:#485853;line-height:1.78}
+#loading{position:fixed;inset:0;display:grid;place-items:center;background:#f4f4ef;z-index:20;padding:2em}
+@media(max-width:970px){header{left:14px;right:14px;top:12px}nav button{padding:0 12px}#map{width:145px}#minimap{right:14px;bottom:104px}#compass{left:14px;bottom:104px}.meta{font-size:11px}h1{font-size:16px}.brand{gap:8px}.pin{font-size:11px;padding:3px 6px;min-height:23px}.pin small{font-size:10px}}
+@media(max-width:760px){nav{top:57px}nav button{font-size:13px;height:34px}header{top:max(10px,env(safe-area-inset-top))}#status{top:122px;font-size:12px}.controls{bottom:max(12px,env(safe-area-inset-bottom));gap:8px}#layers{flex-wrap:wrap;justify-content:center;width:max-content;max-width:96vw}#layers button{padding:0 8px;height:34px;font-size:13px}#layers label{gap:6px;padding:0 3px}#layers .sep{display:none}#cut{width:74px}#hint{font-size:11px;letter-spacing:0}.pin{font-size:10px;padding:2px 4px;min-height:20px;border-radius:5px}.pin small{font-size:9px}.panel{gap:1px}#walkbar button{padding:0 8px}#map{width:124px}.logo{width:38px;height:38px}#minimap{padding:6px}}
+@media(max-width:500px){#layers label{order:-1;flex-basis:100%;justify-content:center;height:32px}#layers label input{width:146px}.pin small{display:none}#layers{max-width:354px}#walkbar select{max-width:99px;padding:0 3px}}
+@media(max-height:550px){header{top:5px}nav{top:0}nav button{font-size:12px;padding:0 8px}.meta,#hint,.brand .logo{display:none}h1{font-size:13px}.controls{bottom:5px}.controls button{height:29px}.panel{padding:3px}#minimap,#compass{bottom:58px}#map{width:115px}#status{top:55px}}
+
+#loading{display:flex;justify-content:center;align-items:center;flex-direction:column;padding:0;gap:18px;font-size:16px}
+#loading img,#backup img{display:block;width:100%;max-width:920px;max-height:65vh;object-fit:contain}
+#backup{position:fixed;inset:0;overflow:auto;background:#f7f7f4;z-index:25;padding:24px 8px;text-align:center;user-select:text}
+#backup img{margin:16px auto;max-height:none}#backup p{font-size:16px;padding:0 12px}
+@media(max-width:500px){.pin{font-size:12px;padding:3px}.pin:first-child{margin-left:-6px;margin-top:-8px}.pin:nth-child(6){margin-top:6px}.pin:nth-child(5){margin-top:-7px}.pin:nth-child(2){margin-top:2px}#layers button,.panel button{font-size:14px}#hint{font-size:12px}}
+@media(max-width:365px){#layers button{padding:0 5px}.pin{font-size:12px}}
+#copytip{font-size:14px}#notice{padding:0 16px}
+@media(max-width:450px){header{left:8px;right:8px}.brand{padding-right:0}.brand .meta{font-size:10px;letter-spacing:0}.brand h1{font-size:15px}header .square{width:32px}nav{top:52px}#hint{font-size:11px}.controls{bottom:max(10px,env(safe-area-inset-bottom))}}
+@media(max-width:360px){.brand .logo{display:none}.panel#layers button{font-size:12px}.pin{font-size:10px}}
+@media(max-height:470px) and (orientation:landscape){#layers label{order:initial;flex-basis:auto}#layers{max-width:95vw}#layers label input{width:70px}.brand .logo{display:none}}
+</style></head>
+<body>
+<canvas id="view" tabindex="0"></canvas><svg id="overlay"></svg><div id="names"></div>
+<header><div class="brand"><div class="logo" data-i="brand"></div><div><h1>115 户型 · 清水房</h1><div class="meta">四室两厅两卫 &nbsp; / &nbsp; 层高 2.90 m</div></div></div>
+<nav class="panel"><button id="orbit" data-i="cube">立体</button><button id="plan" data-i="plan">平面</button><button id="walk" data-i="walk">漫游</button></nav>
+<div class="panel"><button class="square" title="复制分享链接" aria-label="复制分享链接" id="copy"><svg class="ico" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l4-4a5 5 0 0 0-7-7l-2.3 2.3M14 11a5 5 0 0 0-7-.2l-4 4a5 5 0 0 0 7 7l2.3-2.3"/></svg></button><button class="square" id="info" title="模型说明" aria-label="模型说明" data-i="info"></button><div class="sep"></div><button class="square" id="full" title="全屏" aria-label="全屏" data-i="full"></button></div></header>
+<div id="walkUI" hidden>
+<div class="panel" id="minimap"><svg id="map" viewBox="-300 -300 16000 10200"></svg></div>
+<div id="compass"><span></span><button data-move="KeyW" aria-label="前进" data-i="up"></button><span></span><button data-move="KeyA" aria-label="左移" data-i="left"></button><button data-move="KeyS" aria-label="后退" data-i="down"></button><button data-move="KeyD" aria-label="右移" data-i="right"></button></div></div>
+<div class="controls"><div id="hint"></div>
+<div class="panel" id="layers">
+<button id="label" data-i="label">房名</button><button id="meas" data-i="measure">测距</button><div class="sep"></div>
+<label id="height">剖切高度<input id="cut" type="range" step="10" min="300" max="2800" value="1460" aria-label="剖切高度"><output id="val"></output></label>
+<button id="dims" data-i="dim">尺寸</button><div class="sep"></div>
+<button id="slide" data-i="slide">推拉门</button><button id="reset" data-i="reset">复位</button></div>
+<div class="panel" id="walkbar" hidden><select id="places" aria-label="选择房间"></select><div class="sep"></div><button data-i="slide" id="wslide">推拉门</button><button id="maptoggle" data-i="plan">地图</button><button class="square" title="回到初始视角" data-i="reset" id="wreset"></button></div></div>
+<div id="status" hidden></div>
+<dialog id="notes"><div class="flex" style="justify-content:space-between"><h2>模型与尺寸说明</h2><button id="close" class="square" data-i="close" aria-label="关闭"></button></div>
+<h3>图纸依据</h3><p>按建筑墙体、窗台、门窗和尺寸图层重建，结合平面图核对房间与外轮廓。115 是户型名称。</p>
+<h3>现场与样板间的区别</h3><p>按施工视频保留阳台栏杆、裸露梁、砌块和混凝土，省去保护膜、临时物品、室内门扇、橱柜、吊顶及软装。样板间用于参照窗框和转角窗。厨房按开放毛坯处理，未建样板间玻璃隔断。推拉门开关可预览客厅及次卧一通向阳台的收拢门扇。</p>
+<h3>图中尺寸 · 毫米</h3><p>建筑层高 2900，图中板厚标注有 110 和 170，室内板底按约 2790 和 2730 表现。过道宽 1100，入户花园低 150。阳台栏杆段宽 5150。客厅阳台洞口采用局部墙垛间标注 2950，其他图层有 3000 和 3200 的门编号。</p>
+<h3>需要现场复核</h3><p>飘窗台高暂按 550、厨卫窗台约 1000、卫生间及阳台下沉约 55。梁高、立面分格、门窗安装标高、入户门外观、预留孔位和材料为推估。未建公共走廊及外挂机位。窗外为示意景观，光影不代表实际朝向或日照。</p>
+<p>平面标注为局部净距或轴线分段，房间尺寸按主要墙面间距，含飘窗台占地，局部有柱、烟道等凸出。测距按水平投影计算，点选时会吸附附近墙边。模型用于空间预览，施工、拆改及定制请以现场复尺和正式图纸为准。</p></dialog>
+
+<div id="loading"><img alt="清水房立体全景" src="front.jpg"><div id="notice">正在加载 3D 模型…</div><button onclick="fallback()">先看静态图</button></div>
+<section id="backup" hidden><h2>115 户型 · 清水房</h2><p>这里可以查看三张预览图。若无法进入 3D 漫游，请点微信右上角的“…”并选择在浏览器中打开。</p><button class="on" onclick="location.reload()">重新载入 3D 模型</button><img src="front.jpg" alt="全屋"><img data-src="dims.jpg" alt="分区与尺寸"><img data-src="corner.jpg" alt="转角飘窗"><p>梁高、窗台及外景为示意，尺寸以实际测量为准。</p></section>
+<script>
+function fallback(){
+ const p=document.getElementById('backup')
+ p.hidden=false
+ p.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src})
+}
+document.getElementById('view').addEventListener('webglcontextlost',fallback)
+window.onerror=()=>{if(!document.getElementById('loading').hidden)fallback()}
+document.getElementById('copy').onclick=async()=>{
+ let s=document.getElementById('status')
+ try{await navigator.clipboard.writeText(new URL('./', location.href).href);s.textContent='链接已复制，可粘贴到微信'}
+ catch{s.textContent='请用右上角菜单复制链接'}
+ s.hidden=false;setTimeout(()=>s.hidden=true,3000)
+}
+</script>
+<script defer src="model.js" onerror="fallback()"></script></body></html>
